@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--critical);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-good: var(--good);
+  --color-warning: var(--warning);
+  --color-critical: var(--critical);
+}
+
+:root {
+  color-scheme: light;
+  --background: #f6f7f7;
+  --foreground: #191919;
+  --card: #ffffff;
+  --muted: #eef0f0;
+  --muted-foreground: #5f6464;
+  --border: #e1e4e4;
+  --input: #cfd4d4;
+  --ring: #257de0;
+  --primary: #1f3a3a;
+  --primary-foreground: #ffffff;
+  /* Перевірена пара серій: дохід — синій, витрата — помаранчевий. */
+  --income: #257de0;
+  --expense: #f47230;
+  --good: #006c10;
+  --warning: #8a5a00;
+  --critical: #c02a2c;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #101212;
+  --foreground: #efefef;
+  --card: #191919;
+  --muted: #262929;
+  --muted-foreground: #a2a7a7;
+  --border: #2d3030;
+  --input: #434848;
+  --ring: #338ced;
+  --primary: #d5e6e4;
+  --primary-foreground: #12201f;
+  --income: #338ced;
+  --expense: #e76624;
+  --good: #53c556;
+  --warning: #fbb315;
+  --critical: #f07172;
+  --grid: #303030;
+  --axis: #474747;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground antialiased; font-variant-numeric: tabular-nums; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  .recharts-wrapper *:focus { outline: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

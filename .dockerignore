@@ -1,0 +1,11 @@
+.git
+.claude
+node_modules
+.next
+dist
+.env
+.env.*
+!.env.example
+backups
+*.dump
+*.md
